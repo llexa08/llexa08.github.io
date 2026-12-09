@@ -13,15 +13,15 @@
   1. DESIGN TOKENS & CSS CUSTOM PROPERTIES
   ============================================================================
 */
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
 
 :root {
-  /* === TIPOGRAFÍA === */
-  --font-heading: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* === TIPOGRAFÍA DE ALTA LEGIBILIDAD === */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
 
-  /* === PALETA INSTITUCIONAL CIVIC TECH === */
+  /* === PALETA INSTITUCIONAL ACCESIBLE (WCAG AA/AAA) === */
   /* Midnight Slate (Autoridad, base institucional, textos oscuros) */
   --slate-950: #0B132B;
   --slate-900: #0F172A;
@@ -36,15 +36,15 @@
   --slate-100: #F1F5F9;
   --slate-50:  #F8FAFC;
 
-  /* Civic Cobalt Blue (Confianza, botones primarios, enlaces activos) */
-  --blue-900: #1E3A8A;
-  --blue-800: #1E40AF;
-  --blue-700: #1D4ED8;
-  --blue-600: #2563EB;
-  --blue-500: #3B82F6;
-  --blue-400: #60A5FA;
-  --blue-100: #DBEAFE;
-  --blue-50:  #EFF6FF;
+  /* Azul Cívico de Alto Contraste (Confianza, botones primarios, enlaces activos) */
+  --blue-900: #0C4A6E;
+  --blue-800: #075985;
+  --blue-700: #0369A1;
+  --blue-600: #0369A1;
+  --blue-500: #0284C7;
+  --blue-400: #38BDF8;
+  --blue-100: #E0F2FE;
+  --blue-50:  #F0F9FF;
 
   /* Forest Emerald (Aprobado, resolución, naturaleza comunitaria) */
   --emerald-800: #065F46;
@@ -260,10 +260,7 @@ body.enlaces-resaltados a {
 }
 
 .texto-resaltado {
-  color: var(--blue-600);
-  background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--blue-700);
 }
 
 section h2 {
@@ -598,23 +595,20 @@ section > .contenedor-seccion > div[style*="text-align: center"] > p {
 */
 .hero-section {
   position: relative;
-  background: linear-gradient(175deg, #0B132B 0%, #0F172A 60%, #172554 100%);
+  background: #0F172A;
   color: #FFFFFF;
-  padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(3rem, 6vw, 4.75rem);
   text-align: center;
   overflow: hidden;
+  border-bottom: 4px solid var(--blue-600);
 }
 
-/* Malla ambiental sutil de fondo */
+/* Textura sutil institucional */
 .hero-section::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: 
-    radial-gradient(circle at 50% 10%, rgba(37, 99, 235, 0.18) 0%, transparent 60%),
-    radial-gradient(circle at 85% 60%, rgba(5, 150, 105, 0.12) 0%, transparent 50%),
-    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 28px 28px;
+  background-image: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.14) 0%, transparent 65%);
   pointer-events: none;
 }
 
@@ -669,10 +663,7 @@ section > .contenedor-seccion > div[style*="text-align: center"] > p {
 }
 
 .hero-section h1 .texto-resaltado {
-  color: var(--emerald-400);
-  background: linear-gradient(135deg, #34D399, #6EE7B7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #7DD3FC;
 }
 
 .hero-descripcion {
@@ -844,7 +835,7 @@ section > .contenedor-seccion > div[style*="text-align: center"] > p {
 
 .grid-emergencias {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 1.5rem;
 }
 
@@ -959,7 +950,7 @@ section > .contenedor-seccion > div[style*="text-align: center"] > p {
 
 .grid-tramites {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 1.75rem;
 }
 
@@ -1027,27 +1018,32 @@ section > .contenedor-seccion > div[style*="text-align: center"] > p {
 }
 
 .tarjeta-tramite p {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   color: var(--slate-600);
   margin-bottom: 1.5rem;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .tramite-enlace {
-  color: var(--blue-600);
+  background: none;
+  border: none;
+  padding: 0.35rem 0;
+  color: var(--blue-700);
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.45rem;
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 44px;
   transition: var(--transition-fast);
-  padding: 0;
 }
 
 .tramite-enlace:hover {
-  color: var(--blue-800);
-  gap: 0.6rem;
+  color: var(--blue-900);
+  gap: 0.65rem;
 }
 
 /* 
@@ -2873,6 +2869,482 @@ body.alto-contraste .seccion-panel-admin {
   }
 }
 
+/*
+  ============================================================================
+  22B. SPLASH SCREEN, BARRA LATERAL ESTILO iPHONE, MÓVIL Y MICROINTERACCIONES
+  ============================================================================
+*/
+
+/* --- Pantalla de Bienvenida (Splash Screen) --- */
+.splash-copaci {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at top, rgba(239, 246, 255, 0.96), rgba(248, 250, 252, 0.98));
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.splash-copaci.oculto {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.splash-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  max-width: 340px;
+  animation: splashEntrada 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-logo-wrap {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #2563EB, #60A5FA);
+  box-shadow: 0 14px 35px rgba(37, 99, 235, 0.25);
+}
+
+.splash-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #FFFFFF;
+}
+
+.splash-titulo {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 4vw, 1.65rem);
+  font-weight: 800;
+  color: var(--slate-900);
+  letter-spacing: -0.02em;
+}
+
+.splash-subtitulo {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--slate-600);
+  font-weight: 500;
+}
+
+.splash-barra {
+  width: 140px;
+  height: 4px;
+  margin-top: 0.5rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.14);
+  overflow: hidden;
+}
+
+.splash-progreso {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563EB, #3B82F6);
+  transform-origin: left center;
+  animation: splashCarga 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes splashEntrada {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.96); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes splashCarga {
+  from { transform: scaleX(0.05); }
+  to   { transform: scaleX(1); }
+}
+
+/* --- Barra Lateral Transparente estilo iPhone (iOS Frosted Glass) --- */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  background: rgba(15, 23, 42, 0.32);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.sidebar-backdrop.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar-ios {
+  position: fixed;
+  top: 128px;
+  left: 16px;
+  width: 222px;
+  max-height: calc(100vh - 144px);
+  overflow-y: auto;
+  z-index: 1050;
+  padding: 0.9rem 0.7rem;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.11),
+              inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-ios-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.5rem 0.75rem;
+  margin-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.sidebar-ios-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sidebar-ios-marca img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(37, 99, 235, 0.45);
+}
+
+.sidebar-ios-marca strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--slate-900);
+  line-height: 1.1;
+}
+
+.sidebar-ios-marca small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--slate-600);
+}
+
+.sidebar-ios-cerrar {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--slate-700);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.sidebar-ios-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.68rem 0.8rem;
+  border-radius: 16px;
+  color: var(--slate-800);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-icono {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--blue-600);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--blue-700);
+}
+
+.sidebar-link.activo {
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--blue-700);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.18);
+}
+
+.sidebar-link.activo .sidebar-icono {
+  background: var(--blue-600);
+  color: #FFFFFF;
+}
+
+/* Desplazamiento limpio en escritorio para no tapar contenido */
+@media (min-width: 993px) {
+  main,
+  .footer-principal {
+    padding-left: 254px;
+  }
+
+  .menu-hamburguesa {
+    display: none;
+  }
+}
+
+/* --- Microinteracciones fluidas (GPU: transform y opacity) --- */
+.boton,
+.sidebar-link,
+.tarjeta-tramite,
+.tarjeta-emergencia,
+.pestana-reporte-btn,
+.btn-cerrar-modal {
+  will-change: transform;
+}
+
+.boton:active,
+.sidebar-link:active,
+.pestana-reporte-btn:active,
+.sidebar-ios-cerrar:active {
+  transform: scale(0.97);
+}
+
+.tarjeta-tramite:active,
+.tarjeta-emergencia:active {
+  transform: translate3d(0, 1px, 0) scale(0.99);
+}
+
+.revelar {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revelar.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* --- Ajustes Móvil y Tablet (prioridad celular) --- */
+@media (max-width: 992px) {
+  .menu-hamburguesa {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .sidebar-ios {
+    top: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: min(290px, 82vw);
+    height: auto;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.84);
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(-120%, 0, 0);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.32s linear;
+  }
+
+  .sidebar-ios.abierta {
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .sidebar-ios-cerrar {
+    display: inline-flex;
+  }
+
+  .sidebar-link {
+    min-height: 46px;
+  }
+
+  .contenedor-header {
+    padding: 0 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .logo {
+    gap: 0.5rem;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .logo img {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .logo span {
+    font-size: clamp(0.84rem, 3.2vw, 1.02rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .barra-accesibilidad .contenedor-seccion {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .barra-accesibilidad button {
+    font-size: 0.74rem;
+    padding: 0.32rem 0.55rem;
+  }
+
+  .nav-auth-acciones {
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .usuario-sesion-badge,
+  .boton-registro-nav {
+    display: none;
+  }
+
+  .boton-login-nav,
+  .boton-secundario-nav,
+  .boton-cerrar-sesion {
+    padding: 0.42rem 0.7rem;
+    font-size: 0.78rem;
+    min-height: 38px;
+    white-space: nowrap;
+  }
+
+  .hero-section {
+    padding: 2.5rem 1rem 2.75rem;
+  }
+
+  .contenedor-seccion {
+    padding: 0 1rem;
+  }
+
+  .grid-tramites,
+  .grid-emergencias,
+  .grid-metricas-admin {
+    grid-template-columns: 1fr !important;
+  }
+
+  .modal-contenedor,
+  .modal-contenedor-ancho {
+    width: 95%;
+    max-height: 92dvh;
+    border-radius: 20px;
+  }
+
+  .modal-cabecera,
+  .modal-cuerpo,
+  .modal-pie {
+    padding: 1.1rem;
+  }
+
+  .comprobante-documento {
+    padding: 1rem;
+  }
+
+  .comprobante-cabecera {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .admin-pestanas {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.45rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .admin-tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .toast-notificacion {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}
+
+/* Alto contraste para Splash y Sidebar iOS */
+body.alto-contraste .sidebar-ios {
+  background: #000000;
+  border: 2px solid #FFFF00;
+  backdrop-filter: none;
+}
+
+body.alto-contraste .sidebar-link,
+body.alto-contraste .sidebar-ios-marca strong,
+body.alto-contraste .sidebar-ios-marca small {
+  color: #FFFFFF;
+}
+
+body.alto-contraste .sidebar-link.activo {
+  background: #FFFF00;
+  color: #000000;
+}
+
+/* Respetar preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .splash-copaci,
+  .splash-tarjeta,
+  .splash-progreso,
+  .sidebar-ios,
+  .revelar,
+  .boton {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* 
   ============================================================================
   23. REGLAS DE IMPRESIÓN OFICIAL (COMPROBANTE LIMPIO)
@@ -2883,6 +3355,9 @@ body.alto-contraste .seccion-panel-admin {
   body.modal-bloqueado > *:not(.modal-overlay.abierto),
   .header-principal,
   .barra-accesibilidad,
+  .sidebar-ios,
+  .sidebar-backdrop,
+  .splash-copaci,
   .hero-section,
   .footer-principal,
   .modal-cabecera,

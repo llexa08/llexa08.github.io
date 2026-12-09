@@ -26,19 +26,35 @@
 
   <title>Portal Ciudadano | COPACI Granjas Guadalupe</title>
 
-  <!-- Tipografías Oficiales 'Lexend', 'Plus Jakarta Sans' e 'Inter' de Google Fonts -->
+  <!-- Tipografías de Alta Legibilidad: Atkinson Hyperlegible + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
   <!-- Font Awesome 6.5.1 (Íconos vectoriales accesibles) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <!-- Hoja de Estilos Principal -->
-  <link rel="stylesheet" href="styles.css">
+  <!-- Hoja de Estilos Principal (con versión para evitar caché viejo) -->
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 
 <body>
+  <!-- ==================================================================== -->
+  <!-- PANTALLA DE BIENVENIDA (SPLASH SCREEN)                               -->
+  <!-- ==================================================================== -->
+  <div id="splash-copaci" class="splash-copaci" role="status" aria-label="Cargando Portal COPACI Granjas Guadalupe">
+    <div class="splash-tarjeta">
+      <div class="splash-logo-wrap">
+        <img src="img/compas.jpeg" alt="Escudo COPACI Granjas Guadalupe" width="104" height="104">
+      </div>
+      <h2 class="splash-titulo">COPACI Granjas Guadalupe</h2>
+      <p class="splash-subtitulo">Portal Ciudadano • Cuautitlán Izcalli</p>
+      <div class="splash-barra" aria-hidden="true">
+        <span class="splash-progreso"></span>
+      </div>
+    </div>
+  </div>
+
   <!-- Enlace accesible de salto al contenido principal (WCAG 2.4.1) -->
   <a href="#contenido-principal" class="skip-link" tabindex="0">
     Saltar al contenido principal
@@ -75,46 +91,96 @@
   </div>
 
   <!-- ==================================================================== -->
-  <!-- ENCABEZADO PRINCIPAL (Glassmorphism + Navegación + Control de Roles) -->
+  <!-- ENCABEZADO PRINCIPAL (Compacto y adaptado a móvil)                   -->
   <!-- ==================================================================== -->
   <header class="header-principal" role="banner">
     <div class="contenedor-header">
 
-      <!-- Logotipo y Nombre Oficial -->
-      <div class="logo">
-        <img src="compas.jpeg" alt="Escudo oficial del COPACI Granjas Guadalupe" width="45" height="45">
-        <span>COPACI Granjas Guadalupe</span>
-      </div>
+      <!-- Botón de Menú Lateral para Móviles y Tablets -->
+      <button class="menu-hamburguesa"
+              aria-label="Abrir barra lateral de navegación"
+              aria-expanded="false"
+              aria-controls="barra-lateral-ios">
+        <span class="linea-hamburguesa"></span>
+        <span class="linea-hamburguesa"></span>
+        <span class="linea-hamburguesa"></span>
+      </button>
 
-      <!-- Menú de Navegación Semántico -->
-      <nav aria-label="Navegación principal">
-        <ul class="nav-menu" role="menubar">
-          <li role="none"><a href="#inicio" role="menuitem" tabindex="0">Inicio</a></li>
-          <li role="none"><a href="#emergencias" role="menuitem" tabindex="0">Emergencias</a></li>
-          <li role="none"><a href="#tramites" role="menuitem" tabindex="0">Trámites</a></li>
-          <li role="none"><a href="#reportes" role="menuitem" tabindex="0">Reportes</a></li>
-          <li role="none"><a href="#transparencia" role="menuitem" tabindex="0">Transparencia</a></li>
-          <li role="none"><a href="#contacto" role="menuitem" tabindex="0">Contacto</a></li>
-        </ul>
-      </nav>
+      <!-- Logotipo y Nombre Oficial -->
+      <a href="#inicio" class="logo">
+        <img src="img/compas.jpeg" alt="Escudo oficial del COPACI Granjas Guadalupe" width="45" height="45">
+        <span>COPACI Granjas Guadalupe</span>
+      </a>
 
       <!-- Zona Dinámica de Autenticación (Login / Registro / Sesión Activa) -->
       <div id="nav-auth-acciones" class="nav-auth-acciones" aria-label="Acciones de cuenta de usuario">
         <!-- Renderizado dinámicamente por js/app.js -->
       </div>
 
-      <!-- Botón de Menú Hamburguesa para Móviles -->
-      <button class="menu-hamburguesa" 
-              aria-label="Abrir menú de navegación móvil" 
-              aria-expanded="false" 
-              aria-controls="nav-menu">
-        <span class="linea-hamburguesa"></span>
-        <span class="linea-hamburguesa"></span>
-        <span class="linea-hamburguesa"></span>
-      </button>
-
     </div>
   </header>
+
+  <!-- Fondo translúcido al abrir la barra lateral en móvil -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- ==================================================================== -->
+  <!-- BARRA LATERAL TRANSPARENTE ESTILO iPHONE (iOS Frosted Glass)         -->
+  <!-- ==================================================================== -->
+  <aside id="barra-lateral-ios" class="sidebar-ios" aria-label="Navegación principal">
+    <div class="sidebar-ios-cabecera">
+      <div class="sidebar-ios-marca">
+        <img src="img/compas.jpeg" alt="COPACI" width="32" height="32">
+        <div>
+          <strong>COPACI</strong>
+          <small>Granjas Guadalupe</small>
+        </div>
+      </div>
+      <button type="button" id="btn-cerrar-sidebar" class="sidebar-ios-cerrar" aria-label="Cerrar menú lateral">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav aria-label="Secciones del portal">
+      <ul class="sidebar-ios-lista" role="menu">
+        <li role="none">
+          <a href="#inicio" class="sidebar-link activo" role="menuitem">
+            <span class="sidebar-icono"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
+            <span class="sidebar-texto">Inicio</span>
+          </a>
+        </li>
+        <li role="none">
+          <a href="#emergencias" class="sidebar-link" role="menuitem">
+            <span class="sidebar-icono"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i></span>
+            <span class="sidebar-texto">Emergencias</span>
+          </a>
+        </li>
+        <li role="none">
+          <a href="#tramites" class="sidebar-link" role="menuitem">
+            <span class="sidebar-icono"><i class="fa-solid fa-file-signature" aria-hidden="true"></i></span>
+            <span class="sidebar-texto">Trámites</span>
+          </a>
+        </li>
+        <li role="none">
+          <a href="#reportes" class="sidebar-link" role="menuitem">
+            <span class="sidebar-icono"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
+            <span class="sidebar-texto">Reportes</span>
+          </a>
+        </li>
+        <li role="none">
+          <a href="#transparencia" class="sidebar-link" role="menuitem">
+            <span class="sidebar-icono"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+            <span class="sidebar-texto">Transparencia</span>
+          </a>
+        </li>
+        <li role="none">
+          <a href="#contacto" class="sidebar-link" role="menuitem">
+            <span class="sidebar-icono"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+            <span class="sidebar-texto">Contacto</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
 
   <!-- ==================================================================== -->
   <!-- CONTENIDO PRINCIPAL                                                  -->
@@ -132,32 +198,15 @@
         <!-- Banner dinámico para usuario con sesión activa -->
         <div id="banner-usuario-activo" class="banner-usuario-activo" style="display: none;" role="region" aria-label="Información de sesión de usuario"></div>
 
-        <span class="hero-etiqueta"><span class="beacon-dot" aria-hidden="true"></span> Portal Oficial • Periodo 2024-2027</span>
+        <span class="hero-etiqueta">Mesa Directiva 2024 – 2027 • Granjas Guadalupe</span>
 
         <h1>
-          Tu Gobierno Vecinal,<br>
-          <span class="texto-resaltado">a un Click de Distancia</span>
+          Portal Vecinal de <span class="texto-resaltado">Granjas Guadalupe</span>
         </h1>
 
         <p class="hero-descripcion">
-          Realiza trámites de constancias de residencia, reporta fallas en luminarias y bacheo, y da seguimiento oportuno a tu colonia desde cualquier dispositivo.
+          Solicita tu constancia de residencia, reporta luminarias o baches en tu calle y consulta el avance de tu folio de forma clara y accesible desde tu celular o computadora.
         </p>
-
-        <!-- Flujo simplificado de 3 pasos -->
-        <div class="hero-pasos" aria-label="Pasos para realizar un trámite">
-          <div class="paso">
-            <span class="paso-numero" aria-hidden="true">1</span>
-            <span class="paso-texto">Elige tu trámite</span>
-          </div>
-          <div class="paso">
-            <span class="paso-numero" aria-hidden="true">2</span>
-            <span class="paso-texto">Llena el formulario</span>
-          </div>
-          <div class="paso">
-            <span class="paso-numero" aria-hidden="true">3</span>
-            <span class="paso-texto">Recibe tu folio</span>
-          </div>
-        </div>
 
         <!-- Botones de Acción Rápida -->
         <div class="hero-botones">
@@ -167,7 +216,7 @@
           </button>
           <a href="#emergencias" class="boton boton-secundario">
             <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
-            Líneas de Emergencia
+            Números de Emergencia
           </a>
         </div>
 
@@ -265,43 +314,33 @@
           <!-- TARJETA: Constancia de Residencia -->
           <article class="tarjeta-tramite">
             <div class="tramite-icono-contenedor">
-              <i class="fa-solid fa-file-certificate" aria-hidden="true"></i>
+              <i class="fa-solid fa-file-signature" aria-hidden="true"></i>
             </div>
             <h3>Constancia de Residencia</h3>
-            <p>Solicita tu documento que acredita domicilio habitual en Granjas Guadalupe para fines bancarios, escolares u oficiales.</p>
-            <button type="button" id="enlace-tramite-constancia" class="tramite-enlace" style="background:none; border:none; cursor:pointer;">
-              Solicitar ahora →
+            <p>Acredita tu domicilio en Granjas Guadalupe para trámites escolares, laborales o bancarios y obtén tu folio al instante.</p>
+            <button type="button" id="enlace-tramite-constancia" class="tramite-enlace">
+              Solicitar constancia <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
           </article>
 
-          <!-- TARJETA: Reportes Urbanos -->
+          <!-- TARJETA: Reportes de Colonia -->
           <article class="tarjeta-tramite">
             <div class="tramite-icono-contenedor">
-              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+              <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
             </div>
             <h3>Reportes de Servicios</h3>
-            <p>Reporta luminarias apagadas, dañadas o baches en vialidades para canalizarlos a mantenimiento municipal.</p>
-            <a href="#reportes" class="tramite-enlace">Reportar falla →</a>
+            <p>Levanta reportes de alumbrado público o baches en tu calle para darles seguimiento con número de folio.</p>
+            <a href="#reportes" class="tramite-enlace">Levantar reporte <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <!-- TARJETA: Programas de Apoyo -->
+          <!-- TARJETA: Apoyos y Avisos -->
           <article class="tarjeta-tramite">
             <div class="tramite-icono-contenedor">
               <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
             </div>
-            <h3>Programas de Apoyo</h3>
-            <p>Consulta las convocatorias sociales vigentes de tinacos subsidiados, despensas y jornadas de salud.</p>
-            <a href="#transparencia" class="tramite-enlace">Consultar programas →</a>
-          </article>
-
-          <!-- TARJETA: Comités Vecinales -->
-          <article class="tarjeta-tramite">
-            <div class="tramite-icono-contenedor">
-              <i class="fa-solid fa-people-group" aria-hidden="true"></i>
-            </div>
-            <h3>Comités Vecinales</h3>
-            <p>Participa activamente en los comités de seguridad, vialidad y medio ambiente de nuestra comunidad.</p>
-            <a href="#contacto" class="tramite-enlace">Participar →</a>
+            <h3>Apoyos y Avisos Vecinales</h3>
+            <p>Consulta convocatorias vigentes, actas de asamblea y comunicados oficiales de la mesa directiva.</p>
+            <a href="#transparencia" class="tramite-enlace">Ver avisos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
         </div>
@@ -400,9 +439,9 @@
                 <div class="campo-formulario">
                   <label for="bac-gravedad">Nivel de Gravedad *</label>
                   <select id="bac-gravedad" name="gravedad" required>
-                    <option value="Bajo">🟢 Nivel Bajo (Grieta o desgaste superficial)</option>
-                    <option value="Medio" selected>🟡 Nivel Medio (Bache de profundidad moderada)</option>
-                    <option value="Alto">🔴 Nivel Alto (Bache profundo / Riesgo para vehículos)</option>
+                    <option value="Bajo">Nivel Bajo — Grieta o desgaste superficial</option>
+                    <option value="Medio" selected>Nivel Medio — Bache de profundidad moderada</option>
+                    <option value="Alto">Nivel Alto — Bache profundo o riesgo vehicular</option>
                   </select>
                 </div>
 
@@ -938,11 +977,11 @@
   <!-- ==================================================================== -->
   <!-- CARGA DE MÓDULOS JAVASCRIPT ORGANIZADOS                              -->
   <!-- ==================================================================== -->
-  <script src="js/auth.js"></script>
-  <script src="js/constancias.js"></script>
-  <script src="js/reportes.js"></script>
-  <script src="js/administrador.js"></script>
-  <script src="js/accesibilidad.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/auth.js?v=4"></script>
+  <script src="js/constancias.js?v=4"></script>
+  <script src="js/reportes.js?v=4"></script>
+  <script src="js/administrador.js?v=4"></script>
+  <script src="js/accesibilidad.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

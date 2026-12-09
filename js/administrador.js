@@ -20,7 +20,7 @@
     /**
      * Renderiza todo el contenido del panel administrativo dentro de su contenedor
      */
-    renderPanel: function (containerId) {
+    renderPanel: async function (containerId) {
       const container = document.getElementById(containerId);
       if (!container) return;
 
@@ -38,11 +38,11 @@
         return;
       }
 
-      // Obtener datos
+      // Obtener datos desde MySQL y padrón local
       const usuarios = window.CopaciAuth.getAllUsers();
-      const constancias = window.CopaciConstancias.obtenerPorUsuario(null);
-      const luminarias = window.CopaciReportes.obtenerLuminariasPorUsuario(null);
-      const bacheo = window.CopaciReportes.obtenerBacheoPorUsuario(null);
+      const constancias = await window.CopaciConstancias.obtenerPorUsuario(null);
+      const luminarias = await window.CopaciReportes.obtenerLuminariasPorUsuario(null);
+      const bacheo = await window.CopaciReportes.obtenerBacheoPorUsuario(null);
 
       // Métricas rápidas
       const totalUsuarios = usuarios.length;
@@ -376,18 +376,18 @@
       // Manejo de cambio de estatus en selects
       const selectores = container.querySelectorAll('.selector-estatus');
       selectores.forEach(sel => {
-        sel.addEventListener('change', function () {
+        sel.addEventListener('change', async function () {
           const folio = this.getAttribute('data-folio');
           const tipo = this.getAttribute('data-tipo');
           const nuevoEstatus = this.value;
 
           try {
             if (tipo === 'constancia') {
-              window.CopaciConstancias.actualizarEstatus(folio, nuevoEstatus);
+              await window.CopaciConstancias.actualizarEstatus(folio, nuevoEstatus);
             } else if (tipo === 'luminaria') {
-              window.CopaciReportes.actualizarEstatusLuminaria(folio, nuevoEstatus);
+              await window.CopaciReportes.actualizarEstatusLuminaria(folio, nuevoEstatus);
             } else if (tipo === 'bacheo') {
-              window.CopaciReportes.actualizarEstatusBacheo(folio, nuevoEstatus);
+              await window.CopaciReportes.actualizarEstatusBacheo(folio, nuevoEstatus);
             }
 
             // Notificación accesible
@@ -401,9 +401,9 @@
       // Botón para ver comprobante desde la tabla
       const btnComprobantes = container.querySelectorAll('.btn-ver-comprobante');
       btnComprobantes.forEach(btn => {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', async function () {
           const folio = this.getAttribute('data-folio');
-          const constancia = window.CopaciConstancias.obtenerPorFolio(folio);
+          const constancia = await window.CopaciConstancias.obtenerPorFolio(folio);
           if (constancia) {
             window.CopaciApp.mostrarModalComprobante(constancia);
           }

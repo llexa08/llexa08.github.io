@@ -16,7 +16,8 @@
      * Inicialización principal al cargar el DOM
      */
     init: async function () {
-      console.log('Iniciando Sistema de Control Ciudadano COPACI Granjas Guadalupe...');
+      // Mostrar pantalla de bienvenida de inmediato al cargar
+      this.iniciarSplash();
 
       // 1. Inicializar autenticación y cuentas demo
       if (window.CopaciAuth) {
@@ -51,8 +52,10 @@
         }
       });
 
-      // 7. Configurar menú móvil
+      // 7. Configurar barra lateral iOS, scroll-spy y microinteracciones
       this.configurarMenuMovil();
+      this.configurarScrollSpy();
+      this.configurarMicrointeracciones();
 
       // 8. Configurar pestañas de reportes urbanos
       this.configurarPestanasReportes();
@@ -258,7 +261,7 @@
       // 3. Formulario de Constancias
       const formConstancia = document.getElementById('form-constancia');
       if (formConstancia) {
-        formConstancia.addEventListener('submit', (e) => {
+        formConstancia.addEventListener('submit', async (e) => {
           e.preventDefault();
           const sesion = window.CopaciAuth.getSession();
           if (!sesion) {
@@ -271,11 +274,11 @@
           const direccion = document.getElementById('const-direccion').value;
           const telefono = document.getElementById('const-telefono').value;
           const motivo = document.getElementById('const-motivo').value;
-          const tiempoResidencia = document.getElementById('const-tiempo').value;
+          const tiempo = document.getElementById('const-tiempo').value;
 
           try {
-            const nueva = window.CopaciConstancias.crearSolicitud({
-              nombre, direccion, telefono, motivo, tiempoResidencia
+            const nueva = await window.CopaciConstancias.crearSolicitud({
+              nombre, direccion, telefono, motivo, tiempoResidencia: tiempo
             }, sesion);
 
             this.cerrarModales();
@@ -292,7 +295,7 @@
       // 4. Formulario de Reporte de Luminarias
       const formLuminaria = document.getElementById('form-reporte-luminaria');
       if (formLuminaria) {
-        formLuminaria.addEventListener('submit', (e) => {
+        formLuminaria.addEventListener('submit', async (e) => {
           e.preventDefault();
           const sesion = window.CopaciAuth.getSession();
           if (!sesion) {
@@ -302,13 +305,13 @@
           }
 
           const calle = document.getElementById('lum-calle').value;
-          const entreCalles = document.getElementById('lum-entre').value;
-          const descripcion = document.getElementById('lum-descripcion').value;
-          const fechaReporte = document.getElementById('lum-fecha').value;
+          const entre = document.getElementById('lum-entre').value;
+          const desc = document.getElementById('lum-descripcion').value;
+          const fecha = document.getElementById('lum-fecha').value;
 
           try {
-            const rep = window.CopaciReportes.crearReporteLuminaria({
-              calle, entreCalles, descripcion, fechaReporte
+            const rep = await window.CopaciReportes.crearReporteLuminaria({
+              calle, entreCalles: entre, descripcion: desc, fechaReporte: fecha
             }, sesion);
 
             formLuminaria.reset();
@@ -329,7 +332,7 @@
       // 5. Formulario de Reporte de Bacheo
       const formBacheo = document.getElementById('form-reporte-bacheo');
       if (formBacheo) {
-        formBacheo.addEventListener('submit', (e) => {
+        formBacheo.addEventListener('submit', async (e) => {
           e.preventDefault();
           const sesion = window.CopaciAuth.getSession();
           if (!sesion) {
@@ -340,11 +343,11 @@
 
           const ubicacion = document.getElementById('bac-ubicacion').value;
           const gravedad = document.getElementById('bac-gravedad').value;
-          const descripcion = document.getElementById('bac-descripcion').value;
+          const desc = document.getElementById('bac-descripcion').value;
 
           try {
-            const rep = window.CopaciReportes.crearReporteBacheo({
-              ubicacion, gravedad, descripcion
+            const rep = await window.CopaciReportes.crearReporteBacheo({
+              ubicacion, gravedad, descripcion: desc
             }, sesion);
 
             formBacheo.reset();
@@ -364,7 +367,7 @@
       // 6. Buscador Universal de Folio
       const formBuscador = document.getElementById('form-buscador-folio');
       if (formBuscador) {
-        formBuscador.addEventListener('submit', (e) => {
+        formBuscador.addEventListener('submit', async (e) => {
           e.preventDefault();
           const folioInput = document.getElementById('input-folio-buscar');
           const folio = folioInput ? folioInput.value.trim() : '';
@@ -374,7 +377,7 @@
             return;
           }
 
-          const resultado = window.CopaciReportes.buscarPorFolio(folio);
+          const resultado = await window.CopaciReportes.buscarPorFolio(folio);
           this.mostrarModalResultadoFolio(folio, resultado);
         });
       }
@@ -438,27 +441,112 @@
     },
 
     /**
-     * Menú hamburguesa responsivo
+     * Pantalla de bienvenida (Splash Screen) con logo y nombre COPACI
+     */
+    iniciarSplash: function () {
+      const splash = document.getElementById('splash-copaci');
+      if (!splash) return;
+
+      const ocultar = () => {
+        splash.classList.add('oculto');
+        setTimeout(() => { splash.style.display = 'none'; }, 480);
+      };
+
+      // Ocultar automáticamente tras 1.85 segundos o al tocar/hacer clic
+      const timer = setTimeout(ocultar, 1850);
+      splash.addEventListener('click', () => {
+        clearTimeout(timer);
+        ocultar();
+      }, { once: true });
+    },
+
+    /**
+     * Barra lateral transparente estilo iPhone (móvil y escritorio)
      */
     configurarMenuMovil: function () {
       const menuBtn = document.querySelector('.menu-hamburguesa');
-      const navMenu = document.querySelector('.nav-menu');
+      const sidebar = document.getElementById('barra-lateral-ios');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const cerrarBtn = document.getElementById('btn-cerrar-sidebar');
 
-      if (!menuBtn || !navMenu) return;
+      if (!menuBtn || !sidebar) return;
 
-      menuBtn.addEventListener('click', function () {
-        const estaAbierto = menuBtn.getAttribute('aria-expanded') === 'true';
-        menuBtn.setAttribute('aria-expanded', !estaAbierto);
-        navMenu.classList.toggle('nav-activo');
-        menuBtn.classList.toggle('hamburguesa-activa');
+      const abrir = () => {
+        sidebar.classList.add('abierta');
+        if (backdrop) backdrop.classList.add('visible');
+        menuBtn.classList.add('hamburguesa-activa');
+        menuBtn.setAttribute('aria-expanded', 'true');
+      };
+
+      const cerrar = () => {
+        sidebar.classList.remove('abierta');
+        if (backdrop) backdrop.classList.remove('visible');
+        menuBtn.classList.remove('hamburguesa-activa');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      };
+
+      menuBtn.addEventListener('click', () => {
+        if (sidebar.classList.contains('abierta')) cerrar();
+        else abrir();
       });
 
-      document.querySelectorAll('.nav-menu a').forEach(function (enlace) {
-        enlace.addEventListener('click', function () {
-          navMenu.classList.remove('nav-activo');
-          menuBtn.classList.remove('hamburguesa-activa');
-          menuBtn.setAttribute('aria-expanded', 'false');
+      if (cerrarBtn) cerrarBtn.addEventListener('click', cerrar);
+      if (backdrop) backdrop.addEventListener('click', cerrar);
+
+      document.querySelectorAll('.sidebar-link').forEach(enlace => {
+        enlace.addEventListener('click', () => {
+          if (window.innerWidth <= 992) cerrar();
         });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('abierta')) {
+          cerrar();
+        }
+      });
+    },
+
+    /**
+     * Resalta la opción activa en la barra lateral según la sección visible
+     */
+    configurarScrollSpy: function () {
+      const enlaces = document.querySelectorAll('.sidebar-link');
+      const secciones = document.querySelectorAll('main section[id], footer[id]');
+      if (!enlaces.length || !secciones.length || !('IntersectionObserver' in window)) return;
+
+      const observer = new IntersectionObserver((entradas) => {
+        entradas.forEach(entrada => {
+          if (!entrada.isIntersecting) return;
+          const id = entrada.target.getAttribute('id');
+          enlaces.forEach(a => {
+            a.classList.toggle('activo', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+      secciones.forEach(sec => observer.observe(sec));
+    },
+
+    /**
+     * Microinteracciones de entrada suave al desplazarse (GPU-friendly)
+     */
+    configurarMicrointeracciones: function () {
+      if (!('IntersectionObserver' in window)) return;
+      const tarjetas = document.querySelectorAll('.tarjeta-tramite, .tarjeta-emergencia');
+      if (!tarjetas.length) return;
+
+      const observer = new IntersectionObserver((entradas, obs) => {
+        entradas.forEach(entrada => {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add('visible');
+            obs.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      tarjetas.forEach(t => {
+        t.classList.add('revelar');
+        observer.observe(t);
       });
     },
 
@@ -509,7 +597,7 @@
       this.abrirModal('modal-constancia');
     },
 
-    abrirModalMisTramites: function () {
+    abrirModalMisTramites: async function () {
       const sesion = window.CopaciAuth.getSession();
       if (!sesion) {
         this.abrirModalLogin();
@@ -519,9 +607,12 @@
       const contenedor = document.getElementById('contenido-mis-tramites');
       if (!contenedor) return;
 
-      const constancias = window.CopaciConstancias.obtenerPorUsuario(sesion.id);
-      const luminarias = window.CopaciReportes.obtenerLuminariasPorUsuario(sesion.id);
-      const bacheo = window.CopaciReportes.obtenerBacheoPorUsuario(sesion.id);
+      // Mostrar cargando mientras llegan los datos
+      contenedor.innerHTML = '<p style="text-align:center; padding:2rem;"><i class="fa-solid fa-spinner fa-spin"></i> Cargando tus trámites...</p>';
+
+      const constancias = await window.CopaciConstancias.obtenerPorUsuario(sesion.id, sesion.correo);
+      const luminarias = await window.CopaciReportes.obtenerLuminariasPorUsuario(sesion.id, sesion.correo);
+      const bacheo = await window.CopaciReportes.obtenerBacheoPorUsuario(sesion.id, sesion.correo);
 
       const total = constancias.length + luminarias.length + bacheo.length;
 
@@ -627,8 +718,8 @@
       this.abrirModal('modal-mis-tramites');
     },
 
-    verComprobantePorFolio: function (folio) {
-      const constancia = window.CopaciConstancias.obtenerPorFolio(folio);
+    verComprobantePorFolio: async function (folio) {
+      const constancia = await window.CopaciConstancias.obtenerPorFolio(folio);
       if (constancia) {
         this.mostrarModalComprobante(constancia);
       }
